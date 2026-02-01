@@ -1,0 +1,158 @@
+/* ===== Global reset ===== */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* ===== Background ===== */
+body {
+    min-height: 100vh;
+    background: radial-gradient(circle at top, #1a1a1a, #000);
+    color: #f5f5f5;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 40px 20px;
+    overflow-x: hidden;
+}
+
+/* Subtle animated shadow movement */
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background: linear-gradient(
+        120deg,
+        transparent 30%,
+        rgba(255, 215, 0, 0.08),
+        transparent 70%
+    );
+    animation: sweep 8s linear infinite;
+    pointer-events: none;
+}
+
+@keyframes sweep {
+    from {
+        transform: translateX(-100%);
+    }
+    to {
+        transform: translateX(100%);
+    }
+}
+
+/* ===== Headings ===== */
+h1 {
+    font-size: 2.5rem;
+    letter-spacing: 2px;
+    margin-bottom: 10px;
+    color: #ffd700;
+    text-shadow: 0 0 15px rgba(255, 215, 0, 0.4);
+}
+
+p {
+    opacity: 0.8;
+    margin-bottom: 30px;
+}
+
+/* ===== Input area ===== */
+#todo-input {
+    width: min(400px, 90%);
+    padding: 12px 14px;
+    border-radius: 8px;
+    border: 1px solid #333;
+    background: #0d0d0d;
+    color: #fff;
+    outline: none;
+    margin-bottom: 12px;
+    transition: border 0.3s, box-shadow 0.3s;
+}
+
+#todo-input:focus {
+    border-color: #ffd700;
+    box-shadow: 0 0 10px rgba(255, 215, 0, 0.4);
+}
+
+/* ===== Add button ===== */
+#add-btn {
+    background: linear-gradient(135deg, #ffd700, #c9a400);
+    color: #000;
+    border: none;
+    padding: 10px 24px;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-bottom: 30px;
+    box-shadow: 0 0 15px rgba(255, 215, 0, 0.4);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+#add-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 0 25px rgba(255, 215, 0, 0.7);
+}
+
+/* ===== Todo list ===== */
+#todo-list {
+    list-style: none;
+    width: min(500px, 95%);
+}
+
+/* ===== Todo item ===== */
+#todo-list li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: rgba(20, 20, 20, 0.9);
+    padding: 12px 14px;
+    border-radius: 10px;
+    margin-bottom: 12px;
+    border: 1px solid #222;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+    animation: fadeIn 0.4s ease;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Checkbox */
+#todo-list input[type="checkbox"] {
+    accent-color: #ffd700;
+    cursor: pointer;
+}
+
+/* Todo text */
+#todo-list span {
+    flex: 1;
+    cursor: pointer;
+    transition: color 0.3s;
+}
+
+#todo-list span:hover {
+    color: #ffd700;
+}
+
+/* Delete button */
+#todo-list button {
+    background: transparent;
+    border: 1px solid #444;
+    color: #ff4c4c;
+    padding: 6px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.2s;
+}
+
+#todo-list button:hover {
+    background: rgba(255, 76, 76, 0.15);
+    transform: scale(1.05);
+}
